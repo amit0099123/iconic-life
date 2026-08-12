@@ -12,8 +12,7 @@ import Seo from "../components/Seo";
 const BlogPage = () => {
   const [blogData, setBlogData] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [activePage, setActivePage] = useState(1); // Current active page
-  const [totalPages, setTotalPages] = useState(0); // Total number of pages
+  const [activePage, setActivePage] = useState(1);
   const itemsPerPage = 6;
 
   // fallback image (the generated image you asked to use)
@@ -27,8 +26,7 @@ const BlogPage = () => {
       );
       const data = res.data || [];
       setBlogData(data);
-      const totalPagesCount = Math.ceil((data?.length || 0) / itemsPerPage);
-      setTotalPages(totalPagesCount);
+      setActivePage(1);
     } catch (error) {
       console.error("Error fetching blog data:", error);
     } finally {
@@ -72,7 +70,7 @@ const BlogPage = () => {
 
         <section className="section-area section-sp1">
           <div className="container">
-            <div className="row py-5 modern-grid">
+            <div className="row py-5 modern-grid justify-content-center">
               {loading ? (
                 <div className="d-flex justify-content-center w-100">
                   <LoaderDiv />
@@ -150,20 +148,23 @@ const BlogPage = () => {
               )}
             </div>
 
-            <div className="row">
-              <div className="col-lg-12 d-flex justify-content-center py-5">
-                <Pagination
-                  prev
-                  last
-                  next
-                  first
-                  size="lg"
-                  total={totalPages}
-                  activePage={activePage}
-                  onSelect={handlePageChange}
-                />
+            {blogData.length > itemsPerPage && (
+              <div className="row">
+                <div className="col-lg-12 d-flex justify-content-center py-5">
+                  <Pagination
+                    prev
+                    last
+                    next
+                    first
+                    size="lg"
+                    total={blogData.length}
+                    limit={itemsPerPage}
+                    activePage={activePage}
+                    onSelect={handlePageChange}
+                  />   
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </section>
 
