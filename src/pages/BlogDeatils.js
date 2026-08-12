@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
 import axios from "axios";
 import { parseISO, format } from "date-fns";
@@ -7,7 +7,6 @@ import he from "he";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import LoderView from "../components/LoderView";
-import { FaUserCircle } from "react-icons/fa";
 import dummy_img from "../Assest/dummy-img-1.jpg";
 import CommentForm from "../components/CommentForm";
 import { BsArrowReturnLeft, BsX } from "react-icons/bs";
@@ -22,7 +21,6 @@ function BlogDeatils() {
   const [hoveredRating, setHoveredRating] = useState(0);
   const [allComment, setAllComment] = useState([]);
   const [showReplyForm, setShowReplyForm] = useState(false);
-  const [showAllReplies, setShowAllReplies] = useState(false);
   const [commentForm, setCommentForm] = useState({
     name: "",
     email: "",
@@ -61,7 +59,7 @@ function BlogDeatils() {
 
   const stars = Array.from({ length: 5 }, (_, i) => i + 1);
 
-  const getApiBlog = async () => {
+  const getApiBlog = useCallback(async () => {
     try {
       const result = await axios.get(
         `https://iconiclife.in/admin.iconiclife.com/api/get_blog/${id}`
@@ -83,9 +81,11 @@ function BlogDeatils() {
     } catch (err) {
       setLoading(true);
     }
-  };
+  }, [id]);
 
-  const fetchComments = async () => {
+  const fetchComments = useCallback(async () => {
+    if (!data?.id) return;
+
     try {
       const res = await axios.get(
         `https://iconiclife.in/admin.iconiclife.com/api/get_comment/${data?.id}`
@@ -95,19 +95,18 @@ function BlogDeatils() {
     } catch (e) {
       console.log("Comment fetch error:", e);
     }
-  };
+  }, [data?.id]);
 
   useEffect(() => {
     setLoading(true);
     setShowReplyForm(false);
-    setShowAllReplies(false);
     getApiBlog();
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [blogId, data.id]);
+  }, [getApiBlog]);
 
   useEffect(() => {
     fetchComments();
-  }, [data.id]);
+  }, [fetchComments]);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -159,7 +158,7 @@ function BlogDeatils() {
   if (loading) return <LoderView />;
 
   return (
-    <div>
+    <div className="blog-details-page">
       <Seo
         title={`${data.title} | Iconic Lifesciences`}
         description="The Best Pharma Products in the World"
@@ -177,25 +176,25 @@ function BlogDeatils() {
       </section>
       {/* ---------------------------------------------------- */}
 
-      <div className="container my-5">
-        <div className="row mx-auto">
+      <div className="container blog-details-container">
+        <div className="row mx-auto blog-details-layout">
           {/* LEFT SIDE BLOG CONTENT */}
-          <div className="col-lg-8 col-md-8 col-sm-12 mt-md-5">
+          <div className="col-lg-8 col-md-8 col-sm-12 blog-details-main">
             <div className="row">
-              <div className="col-12 mx-auto blog_img_border py-5">
-                <div className="d-flex justify-content-center border">
-                  <LazyLoadImage src={data?.image} className="img-fluid" />
+              <div className="col-12 mx-auto blog_img_border blog-detail-card">
+                <div className="d-flex justify-content-center blog-detail-image">
+                  <LazyLoadImage src={data?.image} alt={data?.title || "Blog post"} className="img-fluid" />
                 </div>
 
                 <div className="col-12">
-                  <div className="d-flex justify-content-between align-items-center my-3 px-5">
-                    <h1 className="fw-bolder" style={{ fontSize: "26px" }}>
+                  <div className="d-flex flex-column justify-content-between align-items-left blog-detail-header">
+                    <h1 className="fw-bolder">
                       {data?.title}
                     </h1>
-                    <h6>{isDate}</h6>
+                    <h6 className="blog-detail-date"><i className="far fa-calendar-alt" aria-hidden="true" /> {isDate}</h6>
                   </div>
 
-                  <p className="blog_desc_1 px-5 mt-md-4">
+                  <div className="blog_desc_1 blog-detail-content">
                     {data?.description ? (
                       <span
                         dangerouslySetInnerHTML={{
@@ -205,12 +204,12 @@ function BlogDeatils() {
                     ) : (
                       "No description available"
                     )}
-                  </p>
+                  </div>
                 </div>
               </div>
 
               {/* COMMENTS SECTION */}
-              <div className="row my-md-3">
+              <div className="row blog-comments">
                 <div className="col-12">
                   <h5 className="comments-title">
                     {allComment.length} comments on {data.title}
@@ -354,7 +353,7 @@ function BlogDeatils() {
           </div>
 
           {/* RIGHT SIDE — RECENT POSTS */}
-          <div className="col-lg-4 col-md-4 col-sm-12">
+          <div className="col-lg-4 col-md-4 col-sm-12 blog-details-sidebar">
             <div className="recent_post">
               <h3>Recent Posts</h3>
 
@@ -365,7 +364,7 @@ function BlogDeatils() {
                 return (
                   <Link to={`/${item.slug}/`} className="blog_container my-3" key={i}>
                     <div className="image_container_left">
-                      <LazyLoadImage src={item.image} width={150} height={150} />
+                      <LazyLoadImage src={item.image} alt={item.title} />
                     </div>
 
                     <div className="text_container_right">
