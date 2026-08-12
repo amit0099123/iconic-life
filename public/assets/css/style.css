@@ -16532,7 +16532,7 @@ a.rd__mr-btn {
   margin: 15px 0 0 15px; */
 
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
 }
 
@@ -17935,6 +17935,8 @@ a.rd__mr-btn {
   background-position: center;
   background-repeat: repeat;
 }
+
+
 
 .main-banner .title-ext.text-primary {
   background-image: url(../images/shap/ext-blue.png);
@@ -21361,8 +21363,12 @@ blockquote p {
 
 @media only screen and (max-width: 575px) {
   .navbar-toggler {
-    margin: 28px 30px 28px 20px;
-  }
+    margin: 43px 0px 22px 20px;
+}
+
+.menuicon span{
+      background: #fff !important;
+}
 }
 
 .menuicon {
@@ -22072,15 +22078,20 @@ blockquote p {
     background-color: #202020;
   }
 
+ .menu-links ul.nav.navbar-nav {
+    margin: 90px 0 0 65px !important;
+}
+
   .rs-nav .menu-links.show {
     left: 0;
     -webkit-transition: all 0.8s;
     -ms-transition: all 0.8s;
     transition: all 0.8s;
     margin: 0;
-    width: 97%;
+    width: 85%;
     padding: 15px 15px 5px 15px;
-  }
+    overflow: hidden;
+}
 
   .rs-nav .is-fixed .menu-links .nav {
     height: auto;
@@ -22089,6 +22100,7 @@ blockquote p {
   .rs-nav .social-media {
     margin-top: 0px;
     padding: 30px 0;
+    display: none;
   }
 
   .navbar-nav {
@@ -22101,8 +22113,13 @@ blockquote p {
 
   .menu-links .nav > li a {
     font-size: 14px;
-    color: #009cad;
-  }
+    color: #ef529f;
+}
+
+.rs-nav .menu-links .menu-logo {
+    padding: 22px 2px !important;
+    text-align: left;
+}
 
   .menu-links .nav > li:hover > a,
   .menu-links .nav > li.active > a {
@@ -23043,7 +23060,7 @@ footer .widget .footer-title:after {
   footer .widget .footer-title {
     padding-bottom: 15px;
     font-size: 20px;
-    margin-bottom: 25px;
+    line-height: 20px;
   }
 
   footer .widget .footer-title:after {
@@ -23961,21 +23978,21 @@ hr:not([size]) {
   font-size: 17px;
 }
 
-.fx__textbtn {
-  background-color: #2e4384;
-  writing-mode: vertical-lr;
-  transform: rotate(180deg);
-  position: fixed;
-  top: 50%;
-  left: 0;
-  padding: 12px 9px;
-  color: #fff;
-  font-weight: 600;
-  border-width: 2px 0 2px 2px;
-  border-color: #fd4871;
-  border-style: solid;
-  border-radius: 5px 0 0 5px;
-  z-index: 999;
+.fx__textbtn { 
+    background-color: #2e4384;
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    position: fixed;
+    top: 65%;
+    right: 0;
+    padding: 12px 9px;
+    color: #fff;
+    font-weight: 600;
+    border-width: 2px 2px 2px 0px;
+    border-color: #fd4871;
+    border-style: solid;
+    border-radius: 0px 8px 8px 0px;
+    z-index: 999;
 }
 
 .social__btns_7 {
@@ -23991,12 +24008,12 @@ hr:not([size]) {
 }
 
 .fa-facebook-f:before {
-  content: "\f39e";
-  background-color: #0a419f;
-  padding: 15px 18px;
-  color: #fff;
-  font-size: 18px;
-  border-radius: 10px;
+    content: "\f39e";
+    background-color: #0a419f;
+    padding: 11px 14px;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 10px 0px 0px 10px;
 }
 
 .fa-google-plus-g:before {
@@ -24033,11 +24050,11 @@ hr:not([size]) {
 }
 
 .fa-whatsapp:before {
-  background: green;
-  padding: 14px 15px;
-  color: #fff;
-  font-size: 22px;
-  border-radius: 10px;
+    background: green;
+    padding: 10px 11px;
+    color: #fff;
+    font-size: 22px;
+    border-radius: 10px 0px 0px 10px;
 }
 
 .icons-rotating:hover {
@@ -24566,7 +24583,7 @@ a.fx__textbtn.anchor-hover-rj:focus {
 /****************  NEW CSS 20 01 -2024 END   *****************/
 
 button.fx__textbtn.anchor-hover-rj.enquire-fix {
-  top: 35% !important;
+  top: 46% !important;
 }
 
 .hideondesktop {
@@ -24593,12 +24610,15 @@ ul.catg-rj li a {
 
     /* / margin: 17px 0px; / */
   }
-  .main-banner h1,
-  .main-banner .h1 {
+
+.main-banner h1, .main-banner .h1 {
     font-size: 24px !important;
     margin-bottom: 13px !important;
     padding: 0px 0px 0px 19px;
-  }
+    text-align: left;
+    color: #fff !important;
+    margin-top: 29px !important;
+}
   .main-banner .title-ext {
     font-size: 18px;
     margin: 0 0 0px;
@@ -24706,10 +24726,177 @@ ul.catg-rj li a {
     margin: 0px !important;
   }
   .main-banner .title-ext {
-    font-size: 15px;
+  font-size: 50px !important;
     margin: 0px 0px 0px 26px !important;
     padding: 0px !important;
+    text-align: left !important;
+    line-height: 50px !important;
   }
+
+  .mobile_hero {
+    text-align: left !important;
+    margin-top: 97px;
+}
+
+.why__main-hm {
+    padding: 0 24px 0 24px !important;
+}
+
+.site_detailsmn{
+  margin-top: 180px;
+  padding: 18px 20px;
+}
+
+.detailss_hhh {
+    gap: 12px;
+    margin: 0 0 13px 0;
+}
+
+.main-header-hh1 {
+    justify-content: end !important;
+    z-index: 99999 !important;
+    position: relative !important;
+}
+
+img.circ_mainn{
+  display: none;
+}
+
+.detailss_hhh:nth-child(2) img {
+    width: 26px !important;
+}
+
+.detailss_hhh img {
+    width: 32px !important;
+}
+
+.text__det-ail h5 {
+    font-size: 14px !important;
+    line-height: 15px !important;
+}
+
+img.mainnn__cir-cle {
+    left: -44px !important;
+    top: -31px !important;
+    width: 26% !important;
+}
+
+img.womann__preg{
+  display: none;
+}
+
+.sec_abt-head::after{
+  height: 2px;
+}
+
+.sec_abt-head {
+    padding: 10px 22px !important;
+    width: 38% !important;
+}
+
+.medi-slidemain {
+    margin: 0 35px !important;
+}
+
+button.Exp_btnmain{
+  margin: 43px 20px;
+}
+
+.prod__uct_images{
+  height: 320px !important;
+}
+
+.sec_abt-head::after {
+    height: 2px !important;
+    top: 45% !important;
+}
+
+button.btn2nd {
+    padding: 10px 11px !important;
+    margin: 0 12px !important;
+}
+
+button.btn1st {
+    padding: 12px 13px !important;
+}
+
+img.bgg__dot-s {
+    opacity: 0.3 !important;
+}
+
+img.tw-circlee_c {
+    right: 23px !important;
+    top: 613px !important;
+    opacity: 0.6 !important;
+}
+
+.healthbg-main h4::after{
+  display: none !important;
+}
+
+.healthbg-main{
+  padding: 40px 0 !important;
+}
+
+.healthbg-main h4{
+  text-align: left !important;
+}
+.prdct_sec-main {
+    padding: 0 24px !important;
+    margin: 10px 0 !important;
+}
+
+.prod_txtmm {
+    padding: 0 0;
+}
+
+.prod_txtmm h3 {
+    font-size: 27px !important;
+    font-weight: 500 !important;
+    line-height: 35px !important;
+    padding: 0 0 !important;
+    margin: 7px 0 !important;
+}
+.healthbg-main h4{
+  padding: 0 0 !important;
+  margin-bottom: 20px !important;
+}
+
+.prod_paramm {
+    text-align: left !important;
+    padding: 0 0 !important;
+}
+
+.bottom-text1 {
+    width: 46% !important;
+    box-shadow: 0px 15px 21px -5px #0000001f !important;
+}
+
+.prod_paramm h6 {
+    font-size: 16px !important;
+}
+
+.commit_section {
+    padding: 60px 24px;
+}
+
+.commit_section h5 {
+    text-align: center;
+    font-size: 36px !important;
+    font-family: 'Baloo';
+    line-height: 40px;
+    padding: 20px 0 0 0 !important;
+}
+
+.end_secc-mh {
+    margin: 130px 0px !important;
+    padding: 0 24px !important;
+}
+
+.commit-carddd{
+  margin: 0 0 24px 0;
+}
+
 }
 
 @media (max-width: 667px) {
@@ -24774,11 +24961,13 @@ button.btn1st11 {
 
 /* comment reply  */
 .prod__uct_images {
-  width: 98%;
-  object-fit: cover;
-  padding: 0 5px;
-  margin: auto;
-  filter: drop-shadow(0px 7px 3px lightgrey);
+    width: 98%;
+    object-fit: cover;
+    padding: 0 5px;
+    margin: auto;
+    filter: drop-shadow(0px 7px 3px #ededed);
+    height: 350px;
+    border-radius: 30px;
 }
 
 ul.slick-dots {
@@ -24801,7 +24990,7 @@ img.womann__preg {
   z-index: 9999;
   position: relative;
   top: 10%;
-  width: 30%;
+  width: 50%;
   left: 0px;
 }
 
@@ -24988,15 +25177,16 @@ height: 50vh;
 }
 
 .abt-section-main {
-  margin: 0;
-  margin-top: -50px;
-  /* height: 125vh; */
+    margin: 0;
+    margin-top: -110px;
+    /* height: 125vh; */
 }
 
 @media (max-width: 800px) {
   .abt-section-main {
-    margin-top: -200px;
-  }
+    margin-top: -100px;
+    padding: 24px;
+}
 }
 
 .sec_abt-head::after {
@@ -25044,6 +25234,7 @@ p.abttaa_paraa_4 {
 img.cir__cle-ab {
   position: absolute;
   right: 0px;
+  opacity: 0.2;
 }
 
 img.tw-circlee_c {
@@ -25224,12 +25415,12 @@ img.main-img_all {
 }
 
 .head-whyy::before {
-  content: "";
-  position: absolute;
-  background: #fd4871;
-  width: 100%;
-  height: 5px;
-  top: 49%;
+    content: "";
+    position: absolute;
+    background: #fd4871;
+    width: 100%;
+    height: 2px;
+    top: 45%;
 }
 
 h3.why__btn {
@@ -25298,14 +25489,24 @@ h3.why__btn {
   position: relative;
 }
 
+.prod_txtmm h3::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 183px;
+    background-color: #fff;
+    top: -45px;
+    right: -2px;
+}
+
 .prod_txtmm h3 {
   color: #fff;
   font-family: "Alata";
   font-weight: 200;
   font-size: 41px;
   line-height: 52px;
-  border-right: 2px solid;
   padding: 0 20px 0 8px;
+  position: relative;
 }
 
 .prod_paramm h6 {
@@ -25724,23 +25925,22 @@ h2.counter.text-secondary {
 
 .floating-social-icons {
     position: fixed;
-    top: 30%;
-    right: 0;
+    top: 20%;
+    right: -6px;
     display: flex;
     flex-direction: column;
     z-index: 9999;
 }
-
 .floating-social-icons .social-icon {
     display: block;
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
     margin: 5px 0;
     text-align: center;
     line-height: 50px;
     color: #fff;
     font-weight: bold;
-    border-radius: 10px;
+    border-radius: 8px 0px 0px 8px;
     transition: all 0.3s ease;
     text-decoration: none;
     display: flex;
@@ -25789,11 +25989,12 @@ a.social-icon.call {
 .modern-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 28px;
+  gap: 0;
+  justify-content: center;
 }
 
 .modern-card {
-  padding: 0;
+  padding: 14px;
   display: flex;
 }
 
@@ -25933,6 +26134,67 @@ a.social-icon.call {
     font-size: 18px;
   }
 }
+
+
+@media only screen 
+  and (min-width: 768px) and (max-width: 820px) {
+  .mobile_hero h6 {
+    text-align: left !important;
+    line-height: 60px;
+    font-size: 59px !important;
+}
+
+.abt-section-main{
+  margin-top: -200px;
+}
+
+p.abttaa_paraa_4 {
+    line-height: 23px;
+    padding: 0 25px 0 0;
+}
+
+button.btn2nd {
+    padding: 10px 14px;
+  }
+
+    button.btn1st{
+      padding: 12px 15px;
+    }
+
+.sec_abt-head{
+  width: 40%;
+}
+
+.main-header-hh1 {
+    justify-content: end;
+}
+
+img.womann__preg {
+    width: 100%;
+}
+
+.main-bg-here{
+  width: 50%;
+}
+
+.right-textmain{
+  width: 50%;
+}
+
+.mainhead_bio {
+    text-align: left;
+}
+
+.mobile_hero{
+  text-align: left !important;
+}
+.ipad_hero_new {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+}
+}
+
+
 .card-footer a.btn-read:hover {
     color: #ffffff;
     text-decoration: none;
